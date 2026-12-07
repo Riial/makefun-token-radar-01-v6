@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="mast">
+  <div class="mast-l">
+    <div class="logo">◉</div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p>Pre-token protocols ranked by what their launch would be worth if the record stayed as it is — and what to do about each one.</p>
+    </div>
+  </div>
+  <div class="mast-r" id="mastMeta"></div>
+</header>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="panel account">
+  <div class="panel-h"><h2>Protocol accounting — every protocol accounted for</h2><span id="acctTotal"></span></div>
+  <div class="acct-bar" id="acctBar"></div>
+  <div class="acct-legend" id="acctLegend"></div>
+  <div class="acct-notes">
+    <p class="note warn" id="neverNote"></p>
+    <p class="note" id="offlistNote"></p>
+  </div>
+</section>
+
+<p class="integrity" id="integrity">refitting both models in your browser…</p>
+<p class="proof" id="proofStrip"></p>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="board" class="on">Board</button>
+  <button data-tab="ledger">Ledger · all protocols</button>
+  <button data-tab="comps">Live tokens · priced comps</button>
+  <button data-tab="method">Model &amp; validation</button>
+</nav>
+
+<section id="tab-board">
+  <div class="controls">
+    <div class="chips" id="scopeChips"></div>
+    <label>Plan cap <input type="range" id="depRange" min="500" max="25000" step="500" value="10000"><b id="depVal">$10,000</b></label>
+    <label>Drop share <input type="range" id="shareRange" min="2" max="30" step="0.5" value="7.5"><b id="shareVal">7.5%</b></label>
+    <label>Horizon <input type="range" id="weekRange" min="2" max="52" step="1" value="12"><b id="weekVal">12 wk</b></label>
+    <input type="search" id="search" placeholder="name, slug, category, chain…">
+    <select id="catFilter"><option value="">All categories</option></select>
+    <select id="chainFilter"><option value="">All chains</option></select>
+    <select id="sortSel">
+      <option value="rank">Sort: rank (implied value)</option>
+      <option value="net">Sort: net $/hour</option>
+      <option value="odds">Sort: token odds</option>
+      <option value="tvl">Sort: TVL</option>
+      <option value="growth">Sort: 7-day growth</option>
+    </select>
+    <button id="resetBtn">Reset</button>
+    <button id="csvBtn">CSV</button>
+    <button id="jsonBtn">JSON</button>
+  </div>
+  <p class="board-meta" id="boardMeta"></p>
+  <div class="board-wrap">
+    <table id="board">
+      <thead><tr>
+        <th># · range</th><th>Protocol</th><th>TVL</th><th>7d</th><th>No-token age</th>
+        <th>Token odds</th><th>If it launches</th><th>Implied value · P25–P75</th><th>Verdict · net of fees</th><th>Net/hour</th>
+      </tr></thead>
+      <tbody id="boardBody"></tbody>
+    </table>
+    <aside id="drawer" class="drawer hidden"></aside>
+  </div>
+</section>
+
+<section id="tab-ledger" class="hidden"><div class="panel" id="ledgerPanel"></div></section>
+<section id="tab-comps" class="hidden"><div class="panel" id="compsPanel"></div></section>
+<section id="tab-method" class="hidden"><section class="evidence"><div class="panel">
+    <h2>Range honesty — blind price vs market cap</h2>
+    <p class="sub">Each dot: a priced comp priced blind (leave-one-out) against its real cap.</p>
+    <div id="scatter"></div>
+    <p class="foot" id="rangeFoot"></p>
+  </div>
+</section>
+
+<div class="panel" id="methodPanel"></div></section>
+
+<section class="evidence">
+  <div class="panel">
+    <h2>Value model — terms added in order</h2>
+    <p class="sub">Held-out median miss (×). A term survives only if both tests improve; the placebo must not help.</p>
+    <table id="valueTerms"></table>
+    <p class="foot" id="valueFoot"></p>
+  </div>
+  <div class="panel">
+    <h2>Token odds — terms added in order</h2>
+    <p class="sub">Brier and AUC on the dated-peer record (lower Brier is better).</p>
+    <table id="oddsTerms"></table>
+    <p class="foot" id="oddsFoot"></p>
+  </div>
+  </section>
+<footer>
+  <p>Snapshot: DefiLlama public API, sealed at build. Implied value is this board's own claim, never make.fun's. A protocol "records no token" on DefiLlama's record — that is not proof it has none. Farm plans are arithmetic on stated assumptions, not financial advice.</p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
